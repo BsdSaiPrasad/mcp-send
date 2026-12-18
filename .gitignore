@@ -6,3 +6,6 @@ dist/
 .DS_Store
 *.log
 .AGENTS.md
+
+.mcp.json
+/.codex/config.toml
