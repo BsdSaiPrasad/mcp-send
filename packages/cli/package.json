@@ -1,10 +1,11 @@
 {
   "name": "mcp-send",
   "version": "0.0.0",
-  "private": "true",
+  "private": true,
   "type": "module",
   "dependencies": {
-    "commander": "^15.1.0"
+    "commander": "^15.1.0",
+    "mcp-send-core": "workspace:*"
   },
   "devDependencies": {
     "@types/node": "^26.6.12"
