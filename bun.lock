@@ -5,6 +5,18 @@
     "": {
       "name": "mcp-send-workspace",
     },
+    "apps/remote-mcp": {
+      "name": "mcp-send-remote-mcp",
+      "version": "0.0.0",
+      "dependencies": {
+        "@modelcontextprotocol/sdk": "^1.29.0",
+        "hono": "^4.12.23",
+        "mcp-send-core": "workspace:*",
+      },
+      "devDependencies": {
+        "@types/node": "^26.6.12",
+      },
+    },
     "packages/cli": {
       "name": "mcp-send",
       "version": "0.0.0",
@@ -150,6 +162,8 @@
     "mcp-send-core": ["mcp-send-core@workspace:packages/core"],
 
     "mcp-send-mcp": ["mcp-send-mcp@workspace:packages/local-mcp"],
+
+    "mcp-send-remote-mcp": ["mcp-send-remote-mcp@workspace:apps/remote-mcp"],
 
     "media-typer": ["media-typer@1.1.1", "", {}, "sha512-yz3xRaG20c6/BOzvYoDaGtPmGscs7YivItZEEqe6GbwNfHuxu9YNmvnEkMzKldAGY4/80pRcQRZSEnhquk9XuQ=="],
 
