@@ -6,13 +6,10 @@
   "exports": {
     ".": "./src/index.ts"
   },
-  "devDependencies": {
-    "@types/node": "^26.6.12"
-  },
   "dependencies": {
     "@clerk/backend": "^3.41.0",
     "@clerk/mcp-tools": "^1.2.1",
-    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
     "hono": "^4.12.23",
     "mcp-send-core": "workspace:*"
   }

@@ -4,6 +4,10 @@
   "workspaces": {
     "": {
       "name": "mcp-send-workspace",
+      "devDependencies": {
+        "@types/node": "26.6.12",
+        "typescript": "6.0.3",
+      },
     },
     "apps/remote-mcp": {
       "name": "mcp-send-remote-mcp",
@@ -11,12 +15,9 @@
       "dependencies": {
         "@clerk/backend": "^3.41.0",
         "@clerk/mcp-tools": "^1.2.1",
-        "@modelcontextprotocol/sdk": "^1.29.0",
+        "@modelcontextprotocol/sdk": "^1.32.3",
         "hono": "^4.12.23",
         "mcp-send-core": "workspace:*",
-      },
-      "devDependencies": {
-        "@types/node": "^26.6.12",
       },
     },
     "packages/cli": {
@@ -25,9 +26,6 @@
       "dependencies": {
         "commander": "^15.1.0",
         "mcp-send-core": "workspace:*",
-      },
-      "devDependencies": {
-        "@types/node": "^26.6.12",
       },
     },
     "packages/core": {
@@ -41,12 +39,9 @@
       "name": "mcp-send-mcp",
       "version": "0.0.0",
       "dependencies": {
-        "@modelcontextprotocol/sdk": "^1.29.0",
+        "@modelcontextprotocol/sdk": "^1.32.3",
         "mcp-send-core": "workspace:*",
         "zod": "^4.6.7",
-      },
-      "devDependencies": {
-        "@types/node": "^26.6.12",
       },
     },
   },
@@ -248,6 +243,8 @@
     "toidentifier": ["toidentifier@1.0.1", "", {}, "sha512-o5sSPKEkg/DIQNmH43V0/uerLrpzVedkUh8tGNvaeXpfpuwjKenlSox/2O/BTlZUtEe+JG7s5YhEz608PlAHRA=="],
 
     "type-is": ["type-is@2.1.0", "", { "dependencies": { "content-type": "^2.0.0", "media-typer": "^1.1.0", "mime-types": "^3.0.0" } }, "sha512-faYHw0anBbc/kWF3zFTEnxSFOAGUX9GFbOBthvDdLsIlEoWOFOtS0zgCiQYwIskL9iGXZL3kAXD8OoZ4GmMATA=="],
+
+    "typescript": ["typescript@6.0.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
 
