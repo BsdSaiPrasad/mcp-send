@@ -8,9 +8,12 @@
     "dev:cli": "bun run packages/cli/src/index.ts",
     "dev:local-mcp": "bun run packages/local-mcp/src/index.ts",
     "dev:remote-mcp": "bun run apps/remote-mcp/src/index.ts",
+    "test": "bun --no-env-file test",
     "typecheck": "bun --bun tsc --noEmit"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
     "typescript": "6.0.3"
   }
