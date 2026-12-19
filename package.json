@@ -1,13 +1,18 @@
 {
   "name": "mcp-send-workspace",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "type": "module",
-  "packageManager": "bun@1.4.5",
-  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev:cli": "bun run packages/cli/src/index.ts",
     "dev:local-mcp": "bun run packages/local-mcp/src/index.ts",
     "dev:remote-mcp": "bun run apps/remote-mcp/src/index.ts",
+    "format": "bun --bun oxfmt --write apps packages tests package.json tsconfig.json",
+    "format:check": "bun --bun oxfmt --check apps packages tests package.json tsconfig.json",
+    "lint": "bun --bun oxlint --deny-warnings apps packages tests",
     "test": "bun --no-env-file test",
     "typecheck": "bun --bun tsc --noEmit"
   },
@@ -15,6 +20,9 @@
     "@modelcontextprotocol/sdk": "1.32.3",
     "@types/bun": "1.4.5",
     "@types/node": "26.6.12",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "6.0.3"
-  }
+  },
+  "packageManager": "bun@1.4.5"
 }

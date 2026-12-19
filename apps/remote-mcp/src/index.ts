@@ -29,7 +29,8 @@ if (!Number.isInteger(port) || port < 1 || port > 65535) {
 
 const resourceUrl = URL.parse(process.env.MCP_RESOURCE_URL ?? `http://localhost:${port}/mcp`);
 const loopbackHosts = ["localhost", "127.0.0.1", "[::1]"];
-const isLocalHttp = resourceUrl?.protocol === "http:" && loopbackHosts.includes(resourceUrl.hostname);
+const isLocalHttp =
+  resourceUrl?.protocol === "http:" && loopbackHosts.includes(resourceUrl.hostname);
 if (
   !resourceUrl ||
   resourceUrl.href !== `${resourceUrl.origin}/mcp` ||

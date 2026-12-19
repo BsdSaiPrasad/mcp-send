@@ -17,7 +17,10 @@ const mockFetch: typeof fetch = Object.assign(
       case "rejected":
         return Response.json({ ok: false, description: "Chat not found" }, { status: 400 });
       case "token-in-error":
-        return Response.json({ ok: false, description: "Rejected fixture-bot-token" }, { status: 401 });
+        return Response.json(
+          { ok: false, description: "Rejected fixture-bot-token" },
+          { status: 401 },
+        );
       default:
         return Response.json({ ok: true, result: { message_id: 42 } });
     }

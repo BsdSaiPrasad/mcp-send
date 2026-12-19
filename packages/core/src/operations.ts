@@ -16,18 +16,15 @@ export async function sendTelegramMessage(
     text: message,
   });
 
-  const response = await fetch(
-    `https://api.telegram.org/bot${botToken}/sendMessage`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(body),
-      redirect: "error",
-      signal: AbortSignal.timeout(10_000),
+  const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
     },
-  ).catch(() => {
+    body: JSON.stringify(body),
+    redirect: "error",
+    signal: AbortSignal.timeout(10_000),
+  }).catch(() => {
     throw new Error("Could not reach Telegram");
   });
 

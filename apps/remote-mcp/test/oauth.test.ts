@@ -2,9 +2,11 @@ import { expect, mock, test } from "bun:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
 
-const authenticateRequest = mock(async (request: Request, _options: { audience: string; acceptsToken: string }) => {
-  return { isAuthenticated: request.headers.get("Authorization") === "Bearer fixture-valid" };
-});
+const authenticateRequest = mock(
+  async (request: Request, _options: { audience: string; acceptsToken: string }) => {
+    return { isAuthenticated: request.headers.get("Authorization") === "Bearer fixture-valid" };
+  },
+);
 
 mock.module("@clerk/backend", () => ({ createClerkClient: () => ({ authenticateRequest }) }));
 
@@ -21,7 +23,8 @@ test("Remote MCP challenges clients, verifies the OAuth audience, and serves the
   const metadataUrl = new URL("/.well-known/oauth-protected-resource/mcp", endpoint);
   const client = new Client({ name: "mcp-send-remote-test", version: "1.0.0" });
   const fakeEnvironment = {
-    CLERK_PUBLISHABLE_KEY: "pk_test_" + Buffer.from("example.clerk.accounts.dev$").toString("base64"),
+    CLERK_PUBLISHABLE_KEY:
+      "pk_test_" + Buffer.from("example.clerk.accounts.dev$").toString("base64"),
     CLERK_SECRET_KEY: "sk_test_fixture",
     TELEGRAM_BOT_TOKEN: "fixture-bot-token",
     MCP_RESOURCE_URL: endpoint.href,
@@ -52,7 +55,9 @@ test("Remote MCP challenges clients, verifies the OAuth audience, and serves the
     handleRequest = (await import("../src/index")).default.fetch;
     const challenge = await fetch(endpoint, { method: "POST" });
     expect(challenge.status).toBe(401);
-    expect(challenge.headers.get("WWW-Authenticate")).toBe(`Bearer resource_metadata="${metadataUrl}"`);
+    expect(challenge.headers.get("WWW-Authenticate")).toBe(
+      `Bearer resource_metadata="${metadataUrl}"`,
+    );
     expect(authenticateRequest).not.toHaveBeenCalled();
 
     const disallowedOrigin = await fetch(endpoint, {
