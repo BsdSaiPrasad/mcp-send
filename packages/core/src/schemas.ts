@@ -6,7 +6,10 @@ export const telegramMessageInputSchema = z.object({
 });
 
 export const telegramMessageOptionsSchema = telegramMessageInputSchema.extend({
-  botToken: z.string().min(1, "Telegram bot token is required"),
+  botToken: z.string().trim().min(1, "Telegram bot token is required").regex(
+    /^[A-Za-z0-9:_-]+$/,
+    "Telegram bot token contains invalid characters",
+  ),
 });
 
 export const telegramSendMessageRequestSchema = z.object({

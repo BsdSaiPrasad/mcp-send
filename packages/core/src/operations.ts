@@ -24,14 +24,17 @@ export async function sendTelegramMessage(
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
+      redirect: "error",
     },
-  );
+  ).catch(() => {
+    throw new Error("Could not reach Telegram");
+  });
 
   const data = telegramSendMessageResponseSchema.parse(await response.json());
   if (!response.ok || !data.ok || !data.result) {
     const statusDetail = response.ok ? "" : response.statusText;
     const detail = data.description || statusDetail || "Telegram message request failed";
-    throw new Error(detail);
+    throw new Error(detail.replaceAll(botToken, "[redacted]"));
   }
 
   return telegramMessageOutputSchema.parse({
