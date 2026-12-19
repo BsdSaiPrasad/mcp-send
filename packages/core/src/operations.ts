@@ -25,12 +25,20 @@ export async function sendTelegramMessage(
       },
       body: JSON.stringify(body),
       redirect: "error",
+      signal: AbortSignal.timeout(10_000),
     },
   ).catch(() => {
     throw new Error("Could not reach Telegram");
   });
 
-  const data = telegramSendMessageResponseSchema.parse(await response.json());
+  const parsed = telegramSendMessageResponseSchema.safeParse(
+    await response.json().catch(() => undefined),
+  );
+  if (!parsed.success) {
+    throw new Error(`Telegram returned an unexpected response (HTTP ${response.status})`);
+  }
+
+  const data = parsed.data;
   if (!response.ok || !data.ok || !data.result) {
     const statusDetail = response.ok ? "" : response.statusText;
     const detail = data.description || statusDetail || "Telegram message request failed";

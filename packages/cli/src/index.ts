@@ -14,18 +14,15 @@ program
     const token = process.env.TELEGRAM_BOT_TOKEN;
 
     if (!token) {
-      console.error("Missing TELEGRAM_BOT_TOKEN environment variable.");
-      process.exit(1);
+      throw new Error("Missing TELEGRAM_BOT_TOKEN environment variable.");
     }
 
     if (!chatId) {
-      console.error("Missing Telegram chat ID.");
-      process.exit(1);
+      throw new Error("Missing Telegram chat ID.");
     }
 
     if (!message) {
-      console.error("Missing Telegram message text.");
-      process.exit(1);
+      throw new Error("Missing Telegram message text.");
     }
 
     try {
@@ -34,9 +31,11 @@ program
       console.log(`Telegram message ID: ${result.messageId}`);
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
-      console.error(`Telegram API request failed: ${detail}`);
-      process.exit(1);
+      throw new Error(`Telegram API request failed: ${detail}`);
     }
   });
 
-program.parseAsync(process.argv);
+await program.parseAsync(process.argv).catch((error: unknown) => {
+  console.error(error instanceof Error ? error.message : String(error));
+  process.exitCode = 1;
+});
